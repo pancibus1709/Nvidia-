@@ -1,0 +1,9 @@
+{
+  "checked": "1 December 2026",
+  "summary": "Official Nvidia releases and SEC filings were read from 1 December 2026 backward. Nothing dated after the register changes a figure on this page. Nvidia's 10-Q for the quarter ended 25 October 2026 was not yet filed.",
+  "items": [
+    {"date": "17 November 2026", "name": "Kinsus and Samsung Electro-Mechanics", "text": "New and amended substrate capacity agreements. No amount or prepayment is stated, so nothing is added to exposure.", "label": "Nvidia release", "url": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout"},
+    {"date": "1 November 2026", "name": "Marvell and Lumentum", "text": "The two agreed to merge. Nvidia holds $2 billion of preferred stock in each; Lumentum's would convert into Marvell stock.", "label": "Marvell SEC filing", "url": "https://www.sec.gov/Archives/edgar/data/1633978/000119312526442758/d163169d8k.htm"},
+    {"date": "8 October 2026", "name": "US science commitment", "text": "Nvidia valued its commitments at $1 billion over five years. No counterparty is named.", "label": "Nvidia release", "url": "https://nvidianews.nvidia.com/news/nvidia-commits-1-billion-to-advance-us-science-over-the-next-five-years"}
+  ]
+}

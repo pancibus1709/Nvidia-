@@ -1,0 +1,406 @@
+<title>Nvidia at the Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Where Nvidia's money, credit and demand sit across the AI buildout, in six groups, newest deals first.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Yeseva+One&display=swap">
+<style>
+/* Layout: a Casa Azul wall. Nvidia is the marigold at the center, each group is one flower on one vine.
+   Detail sits on plaster sheets below, newest deal first. */
+:root{
+  --wall:#1E44A0; --wall-deep:#17357F; --on-wall:#FFFDF7; --on-wall-2:#CBD8F7; --vine:#F7B92B;
+  --marigold:#F7B92B; --rosa:#F2679F; --cochineal:#E5435A; --leaf:#57C785; --turq:#45CFC6; --naranja:#F58634; --cal:#FFF6E0;
+  --heart:#141A33;
+  --sheet:#FBF4E6; --sheet-2:#F2E8D2; --ink:#1B1D26; --ink-2:#555A6B; --rule:#E2D6BC; --link:#1E44A0;
+  --funded:#1E44A0; --committed:#C27F0A; --contingent:#B5263A;
+  --display:"Yeseva One",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wall:#0E1B45; --wall-deep:#0A1433; --on-wall:#FFFDF7; --on-wall-2:#B9C6EA; --vine:#F7B92B;
+  --heart:#070C1F;
+  --sheet:#16245A; --sheet-2:#1D2E6E; --ink:#FFFDF7; --ink-2:#C3CEEE; --rule:#31438A; --link:#F7B92B;
+  --funded:#9DB8FF; --committed:#F7B92B; --contingent:#FF8496; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --wall:#0E1B45; --wall-deep:#0A1433; --on-wall:#FFFDF7; --on-wall-2:#B9C6EA; --vine:#F7B92B;
+  --heart:#070C1F;
+  --sheet:#16245A; --sheet-2:#1D2E6E; --ink:#FFFDF7; --ink-2:#C3CEEE; --rule:#31438A; --link:#F7B92B;
+  --funded:#9DB8FF; --committed:#F7B92B; --contingent:#FF8496; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--on-wall);font:1rem/1.5 var(--sans)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:4px}
+.sheet :focus-visible{outline-color:var(--link)}
+.bunting{display:block;width:100%;height:22px}
+header{padding-block:22px 6px}
+.eyebrow{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-wall-2);margin:0}
+h1{font:400 clamp(2.1rem,5vw,3.3rem)/1.05 var(--display);margin:.25em 0 .2em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--marigold)}
+.sub{color:var(--on-wall-2);max-width:62ch;margin:0}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:flex-end;margin:22px 0 4px}
+.kpi{min-width:0}
+.kpi .v{font:400 clamp(1.7rem,3.6vw,2.4rem)/1 var(--display);font-variant-numeric:tabular-nums;display:block}
+.kpi .k{font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--on-wall-2);display:flex;align-items:center;gap:7px;margin-top:6px}
+.kpi.sum .v{color:var(--marigold)}
+.op{font:400 1.5rem/1 var(--display);color:var(--on-wall-2);padding-bottom:22px}
+.fine{font-size:.875rem;color:var(--on-wall-2);max-width:78ch;margin:10px 0 0}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:none}
+.sw.f{background:var(--on-wall)}
+.sw.c{background:repeating-linear-gradient(135deg,var(--on-wall) 0 2px,transparent 2px 4px);border:1px solid var(--on-wall)}
+.sw.k{border:1.5px dashed var(--on-wall)}
+.sheet .sw.f{background:var(--funded)}
+.sheet .sw.c{background:repeating-linear-gradient(135deg,var(--committed) 0 2px,transparent 2px 4px);border:1px solid var(--committed)}
+.sheet .sw.k{border:1.5px dashed var(--contingent)}
+/* map */
+.maphead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:26px}
+.seg{display:inline-flex;border:1.5px solid var(--on-wall-2);border-radius:999px;padding:3px;gap:3px}
+.seg button{font:500 .875rem var(--sans);color:var(--on-wall);background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--marigold);color:var(--heart);font-weight:700}
+.hint{font-size:.875rem;color:var(--on-wall-2);margin:0}
+#mapbox{position:relative;margin-top:6px}
+#map{display:block;width:100%;height:auto;overflow:visible}
+#map text{font-family:var(--sans);fill:var(--on-wall)}
+#map .gname{font-weight:700;font-size:15px}
+#map .gamt{font-size:13px;fill:var(--on-wall-2);font-variant-numeric:tabular-nums}
+#map .mname{font-size:13px}
+#map .mname .a{fill:var(--on-wall-2)}
+#map .core text{font-weight:700;letter-spacing:.14em;fill:var(--cal)}
+#map .grp{cursor:pointer;transition:opacity .2s}
+#map .grp.dim,#map .lnk.dim{opacity:.28}
+#map .grp:focus{outline:none}
+#map .grp:focus-visible .ring{stroke:var(--marigold);stroke-width:3}
+#map .ring{fill:none;stroke:none}
+#map .grp.on .ring{stroke:var(--on-wall);stroke-width:2;stroke-dasharray:3 4}
+#map .lnk{fill:none;stroke-linecap:round;transition:opacity .2s}
+#map .hollow{stroke:var(--wall)}
+#map .firm{stroke:var(--vine)}
+#map .twig{fill:none;stroke:var(--on-wall-2);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.8125rem;color:var(--on-wall-2);margin:4px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion:reduce){#map .grp,#map .lnk{transition:none}}
+/* sheets */
+.sheets{background:var(--wall-deep);margin-top:26px;padding-block:26px 34px}
+.sheet{background:var(--sheet);color:var(--ink);border-radius:6px;padding:20px 22px;min-width:0}
+.sheet + .sheet{margin-top:18px}
+.sheet a{color:var(--link);text-underline-offset:3px}
+h2{font:400 1.55rem/1.15 var(--display);margin:0;text-wrap:balance}
+.sheet .note{color:var(--ink-2);font-size:.9375rem;margin:4px 0 0;max-width:70ch}
+.shead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
+.btn{font:600 .875rem var(--sans);color:var(--ink);background:none;border:1.5px solid var(--ink-2);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--link);color:var(--link)}
+.rows{list-style:none;margin:14px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) 9.5rem;gap:4px 18px;align-items:center;padding:11px 0;border-top:1px solid var(--rule)}
+.rows .who{min-width:0;display:flex;gap:10px;align-items:baseline}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1.5px solid var(--ink);transform:translateY(1px)}
+.rows .nm{font-weight:700;font-size:1rem;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:var(--sans)}
+button.nm{text-decoration:underline;text-decoration-color:var(--ink-2);text-underline-offset:3px;text-decoration-thickness:1px}
+button.nm:hover{color:var(--link)}
+.rows .sb{display:block;font-size:.8125rem;color:var(--ink-2);font-weight:400}
+.bar{display:flex;height:14px;gap:2px;min-width:0}
+.bar i{display:block;height:100%;min-width:2px;border-radius:2px}
+.bar .f{background:var(--funded)}
+.bar .c{background:repeating-linear-gradient(135deg,var(--committed) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--committed)}
+.bar .k{box-shadow:inset 0 0 0 1.5px var(--contingent);background:none}
+.bar .none{font-size:.8125rem;color:var(--ink-2);font-style:normal;line-height:14px}
+.rows .amt,.tl .amt{text-align:right;font-variant-numeric:tabular-nums}
+.amt b{display:block;font-weight:700;font-size:1rem}
+.amt b.mute{font-weight:500;color:var(--ink-2)}
+.amt span{display:block;font-size:.8125rem;color:var(--ink-2)}
+.rows .ins{grid-column:1/-1;font-size:.875rem;color:var(--ink-2);margin:0;max-width:86ch}
+.also{font-size:.875rem;color:var(--ink-2);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule);max-width:none}
+.also b{color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.8125rem;color:var(--ink-2);margin:12px 0 0;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:7px}
+/* latest first */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chip{font:500 .8125rem var(--sans);color:var(--ink);background:none;border:1px solid var(--ink-2);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.chip .dot{width:9px;height:9px;transform:none;border-width:1px}
+.chip[aria-pressed="true"] .dot{border-color:var(--sheet)}
+.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl .yr{font:400 1.15rem var(--display);color:var(--ink);padding:16px 0 6px;border:0}
+.tl li.d{display:grid;grid-template-columns:8.6rem minmax(0,1fr) 11rem;gap:4px 18px;padding:12px 0;border-top:1px solid var(--rule);align-items:start}
+.tl .when b{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.tl .when span{font-size:.8125rem;color:var(--ink-2)}
+.tl h3{font:700 1rem/1.3 var(--sans);margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.tag{font:500 .75rem/1.5 var(--sans);border:1px solid var(--ink-2);color:var(--ink-2);border-radius:3px;padding:0 6px;white-space:nowrap}
+.tag.st{border-color:var(--contingent);color:var(--contingent)}
+.tl p{margin:3px 0 4px;font-size:.9375rem;color:var(--ink);max-width:68ch}
+.tl .src{font-size:.8125rem}
+.more{margin-top:14px}
+.fresh{list-style:none;margin:12px 0 0;padding:0}
+.fresh li{padding:10px 0;border-top:1px solid var(--rule);font-size:.9375rem;max-width:86ch}
+.fresh .dt{color:var(--ink-2);font-size:.8125rem;display:block}
+.method{font-size:.875rem;color:var(--ink-2);margin:10px 0 0;padding-left:1.1em;max-width:86ch}
+.method li{margin:0 0 5px}
+footer{padding-block:18px 30px;font-size:.8125rem;color:var(--on-wall-2)}
+footer a{color:var(--on-wall)}
+@media (max-width:700px){
+  .sheet{padding:16px 14px}
+  .op{display:none}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .rows li{grid-template-columns:minmax(0,1fr) auto;}
+  .rows .bar{grid-column:1/-1;grid-row:2}
+  .tl li.d{grid-template-columns:minmax(0,1fr)}
+  .tl .amt{text-align:left}
+  .tl .when{display:flex;gap:8px;align-items:baseline}
+  .tl .when b{display:inline}
+}
+</style>
+<svg class="bunting" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="pp" width="136" height="22" patternUnits="userSpaceOnUse"><path d="M0 0h34v10l-17 12L0 10z" fill="var(--rosa)"/><path d="M34 0h34v10l-17 12-17-12z" fill="var(--marigold)"/><path d="M68 0h34v10l-17 12-17-12z" fill="var(--leaf)"/><path d="M102 0h34v10l-17 12-17-12z" fill="var(--cal)"/><g fill="var(--wall)"><circle cx="17" cy="9" r="3"/><circle cx="51" cy="9" r="3"/><circle cx="85" cy="9" r="3"/><circle cx="119" cy="9" r="3"/></g></pattern></defs><rect width="100%" height="22" fill="url(#pp)"/></svg>
+<header class="wrap">
+  <p class="eyebrow">Is Nvidia the central bank of AI? The short version</p>
+  <h1><em>Nvidia</em> at the center</h1>
+  <p class="sub">Where Nvidia has put money, credit or demand behind the companies in the AI buildout. {{COUNT}} relationships, grouped six ways, as of {{AS_OF}}.</p>
+  <div class="kpis" role="group" aria-label="Exposure totals">
+    <div class="kpi"><span class="v">{{FUNDED}}</span><span class="k"><i class="sw f"></i>Funded, still held</span></div>
+    <span class="op" aria-hidden="true">+</span>
+    <div class="kpi"><span class="v">{{COMMITTED}}</span><span class="k"><i class="sw c"></i>Committed</span></div>
+    <span class="op" aria-hidden="true">+</span>
+    <div class="kpi"><span class="v">{{CONTINGENT}}</span><span class="k"><i class="sw k"></i>Contingent, maximum</span></div>
+    <span class="op" aria-hidden="true">=</span>
+    <div class="kpi sum"><span class="v">{{GROSS}}</span><span class="k">Gross exposure, at least</span></div>
+  </div>
+  <p class="fine">A lower bound: {{LOWER}} of {{COUNT}} relationships have a part that is not disclosed. {{K_OFF}} of the contingent amount is the guaranty of OpenAI's rent, signed but not yet in force. Announced headlines add up to {{HEADLINE}} and are not counted.</p>
+</header>
+<main>
+<section class="wrap" aria-labelledby="h-map">
+  <div class="maphead">
+    <h2 id="h-map">The map</h2>
+    <div class="seg" role="group" aria-label="Group the map by">
+      <button type="button" id="lens-who" data-lens="who" aria-pressed="true">By counterparty</button>
+      <button type="button" id="lens-how" data-lens="how" aria-pressed="false">By kind of support</button>
+    </div>
+  </div>
+  <p class="hint" id="hint">Select a flower to open its group.</p>
+  <div id="mapbox"><svg id="map" role="group" aria-label="Nvidia at the center with one flower per group. Select a group to open it."></svg></div>
+  <ul class="legend">
+    <li><svg width="44" height="14" aria-hidden="true"><line x1="2" y1="7" x2="42" y2="7" stroke="var(--vine)" stroke-width="5" stroke-linecap="round"/></svg>Funded and committed</li>
+    <li><svg width="44" height="14" aria-hidden="true"><line x1="7" y1="7" x2="37" y2="7" stroke="var(--vine)" stroke-width="12" stroke-linecap="round"/><line x1="7" y1="7" x2="37" y2="7" stroke="var(--wall)" stroke-width="8.5" stroke-linecap="round"/></svg>Contingent (hollow)</li>
+    <li>Vine width and flower size grow with exposure (square root scale).</li>
+  </ul>
+</section>
+<div class="sheets"><div class="wrap">
+  <section class="sheet" id="detail" aria-live="polite"></section>
+  <section class="sheet" aria-labelledby="h-latest">
+    <h2 id="h-latest">Latest first</h2>
+    <p class="note" id="tl-note"></p>
+    <div class="chips" id="chips" role="group" aria-label="Filter deals by group"></div>
+    <ol class="tl" id="tl"></ol>
+    <button type="button" class="btn more" id="more">Show earlier deals</button>
+  </section>
+  <section class="sheet" id="fresh-box" aria-labelledby="h-fresh" hidden>
+    <h2 id="h-fresh">Checked against official releases</h2>
+    <p class="note" id="fresh-note"></p>
+    <ul class="fresh" id="fresh"></ul>
+  </section>
+  <section class="sheet" aria-labelledby="h-read">
+    <h2 id="h-read">How to read this</h2>
+    <ul class="method">
+      <li><b>Funded</b> is the cost of stakes and loans Nvidia still holds, where a source states it. <b>Committed</b> is binding but may not be paid yet. <b>Contingent</b> is the most Nvidia could be made to pay if a partner fails.</li>
+      <li><b>Not sized</b> means no source states an amount Nvidia is bound to. A headline figure counts only when a filing or release shows a binding amount.</li>
+      <li>Each deal links to the most official source on file: an Nvidia release first, then the partner's release, then an SEC filing.</li>
+      <li>Nvidia's own accounts show more than can be tied to named deals, so every total here is a floor. The <a href="{{REGISTER}}">full register</a> has every source, quote and term.</li>
+    </ul>
+  </section>
+</div></div>
+</main>
+<footer class="wrap"><span id="builtby"></span> Data as of {{AS_OF}}. Not investment advice.</footer>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("data").textContent);
+var COLOR={ai_lab:"--rosa",neocloud:"--cal",semis_supply:"--naranja",vehicle:"--leaf",hyperscaler:"--cochineal",portfolio:"--turq",
+  own:"--rosa",credit:"--cochineal",rent:"--turq",lend:"--leaf",prepay:"--naranja"};
+var state={lens:"who",sel:null,shown:12};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(v,short){
+  var a=Math.abs(v),s,u;
+  if(a>=1e12){s=a/1e12;u=short?"T":" trillion"}else if(a>=1e9){s=a/1e9;u=short?"B":" billion"}
+  else if(a>=1e6){s=a/1e6;u=short?"M":" million"}else{return "$"+Math.round(a).toLocaleString("en-US")}
+  var t=s<10?s.toFixed(2):s.toFixed(1);if(t.indexOf(".")>=0)t=t.replace(/0+$/,"").replace(/\.$/,"");
+  return "$"+t+u;
+}
+function gross(x){return x.f+x.c+x.k}
+function plural(n,w){return n+" "+w+(n===1?"":"s")}
+function sumInto(t,d){t.f+=d.f;t.c+=d.c;t.k+=d.k;t.kOff+=d.kOff;t.n+=1;if(d.lb)t.lb=true}
+function blank(){return{f:0,c:0,k:0,kOff:0,n:0,lb:false}}
+function groups(lens){
+  var out=Object.keys(D[lens]).map(function(key){
+    var g=blank();g.key=key;g.name=D[lens][key].name;g.note=D[lens][key].note;g.color="var("+COLOR[key]+")";
+    var byEnt={};
+    D.deals.forEach(function(d){
+      if(d[lens]!==key)return;sumInto(g,d);
+      var e=byEnt[d.ent]||(byEnt[d.ent]=Object.assign(blank(),{name:d.name,kinds:[],top:d}));
+      sumInto(e,d);if(e.kinds.indexOf(d.kind)<0)e.kinds.push(d.kind);
+      if(gross(d)>gross(e.top))e.top=d;
+    });
+    g.items=Object.keys(byEnt).map(function(k){return byEnt[k]}).sort(function(a,b){return gross(b)-gross(a)||b.n-a.n||a.name.localeCompare(b.name)});
+    return g;
+  });
+  return out.filter(function(g){return g.n>0}).sort(function(a,b){return gross(b)-gross(a)});
+}
+function amountText(x){var g=gross(x);return g>0?(x.lb?"At least ":"")+money(g):"Not sized"}
+function bar(x,max){
+  var g=gross(x);if(!g)return '<div class="bar"><i class="none">No disclosed amount</i></div>';
+  var w=function(v){return (v/max*100).toFixed(2)+"%"},h="";
+  if(x.f)h+='<i class="f" style="width:'+w(x.f)+'"></i>';
+  if(x.c)h+='<i class="c" style="width:'+w(x.c)+'"></i>';
+  if(x.k)h+='<i class="k" style="width:'+w(x.k)+'"></i>';
+  return '<div class="bar" role="img" aria-label="'+esc(splitText(x))+'">'+h+"</div>";
+}
+function splitText(x){
+  var p=[];if(x.f)p.push(money(x.f)+" funded");if(x.c)p.push(money(x.c)+" committed");
+  if(x.k)p.push(money(x.k)+" contingent"+(x.kOff&&x.kOff===x.k?", not yet in force":""));
+  return p.join(" + ");
+}
+/* ---------- map ---------- */
+function flower(r,color,petals){
+  var h="",n=petals||8;
+  for(var i=0;i<n;i++)h+='<ellipse cx="0" cy="'+(-r*0.6).toFixed(1)+'" rx="'+(r*(n>10?0.2:0.3)).toFixed(1)+'" ry="'+(r*0.42).toFixed(1)+'" fill="'+color+'" transform="rotate('+(i*360/n)+')"/>';
+  return h;
+}
+function wrapName(name,phone){
+  if(!phone||name.length<=14)return[name];
+  var w=name.split(" "),a=w[0],i=1;while(i<w.length-1&&(a+" "+w[i]).length<=14){a+=" "+w[i];i++}
+  return[a,w.slice(i).join(" ")];
+}
+function drawMap(){
+  var svg=$("map"),W=Math.max(300,$("mapbox").clientWidth),phone=W<820;
+  var H=phone?560:560,cx=W/2,cy=H/2,gs=groups(state.lens),max=gross(gs[0])||1;
+  var off=phone?Math.min(W/2-78,190):W*0.22,rmax=phone?32:44,rmin=13,coreR=phone?44:60;
+  var rowsY=phone?[0.13,0.5,0.82]:[0.17,0.5,0.8];
+  var slots=gs.length>5?[[1,1],[-1,1],[1,0],[-1,0],[1,2],[-1,2]]:[[1,1],[-1,0.5],[1,0],[-1,1.5],[1,2]];
+  var links="",nodes="",twigs="";
+  gs.forEach(function(g,i){
+    var s=slots[i],side=s[0],gy=H*(rowsY[s[1]]!==undefined?rowsY[s[1]]:(rowsY[Math.floor(s[1])]+rowsY[Math.ceil(s[1])])/2);
+    var gx=cx+side*off,tot=gross(g),sc=Math.sqrt(tot/max),r=rmin+(rmax-rmin)*sc;
+    var wt=2+(phone?18:26)*sc,wf=Math.max(tot?1.5:1,wt*((g.f+g.c)/(tot||1)));
+    var mx=(cx+gx)/2,path="M"+cx+" "+cy+" C"+mx+" "+cy+","+mx+" "+gy+","+gx+" "+gy;
+    var dim=state.sel&&state.sel!==g.key?" dim":"";
+    if(g.k)links+='<path class="lnk firm'+dim+'" d="'+path+'" stroke-width="'+wt.toFixed(1)+'"/><path class="lnk hollow" d="'+path+'" stroke-width="'+Math.max(1,wt-3.5).toFixed(1)+'"/>';
+    links+='<path class="lnk firm'+dim+'" d="'+path+'" stroke-width="'+wf.toFixed(1)+'"/>';
+    var lines=wrapName(g.name,phone),ty=r+20,label="";
+    lines.forEach(function(t,j){label+='<text class="gname" text-anchor="middle" y="'+(ty+j*17)+'">'+esc(t)+"</text>"});
+    label+='<text class="gamt" text-anchor="middle" y="'+(ty+lines.length*17)+'">'+esc((tot?money(tot,true):"Not sized")+" · "+g.n)+"</text>";
+    var on=state.sel===g.key;
+    nodes+='<g class="grp'+(on?" on":"")+dim+'" role="button" tabindex="0" data-k="'+g.key+'" aria-pressed="'+on+'" aria-label="'+esc(g.name+", "+amountText(g)+", "+plural(g.n,"relationship"))+'" transform="translate('+gx.toFixed(1)+" "+gy.toFixed(1)+')">'
+      +'<circle r="'+(r+26)+'" fill="transparent"/><circle class="ring" r="'+(r+7).toFixed(1)+'"/>'+flower(r,g.color)
+      +'<circle r="'+(r*0.3).toFixed(1)+'" fill="var(--marigold)" stroke="var(--heart)" stroke-width="1.5"/>'+label+"</g>";
+    if(on&&!phone){
+      var top=g.items.slice(0,6),rest=g.items.length-top.length,n=top.length+(rest?1:0),step=24;
+      var x=gx+side*Math.max(r+56,100),y0=Math.min(Math.max(gy-(n-1)*step/2,18),H-18-(n-1)*step);
+      var room=Math.max(8,Math.floor((side>0?W-x-16:x-16)/7.4)),imax=gross(top[0])||1;
+      top.forEach(function(it,j){
+        var y=y0+j*step,ig=gross(it),br=ig?3.5+5.5*Math.sqrt(ig/imax):3.5;
+        var a=ig?" "+money(ig,true):"",nm=it.name;
+        if(nm.length+a.length>room)nm=nm.slice(0,Math.max(4,room-a.length-1))+"…";
+        twigs+='<path class="twig" d="M'+(gx+side*r)+" "+gy+" Q"+(gx+side*(r+30))+" "+y+","+(x-side*br)+" "+y+'"/>'
+          +'<circle cx="'+x+'" cy="'+y+'" r="'+br.toFixed(1)+'" fill="'+(ig?g.color:"var(--wall)")+'" stroke="var(--on-wall)" stroke-width="1.2"/>'
+          +'<text class="mname" x="'+(x+side*14)+'" y="'+(y+4.5)+'" text-anchor="'+(side>0?"start":"end")+'">'+esc(nm)+'<tspan class="a">'+esc(a)+"</tspan></text>";
+      });
+      if(rest)twigs+='<text class="mname" x="'+(x+side*14)+'" y="'+(y0+top.length*step+4.5)+'" text-anchor="'+(side>0?"start":"end")+'"><tspan class="a">+ '+rest+" more below</tspan></text>";
+    }
+  });
+  var core='<g class="core" transform="translate('+cx+" "+cy+')">'+flower(coreR,"var(--marigold)",16)
+    +'<circle r="'+(coreR*0.66).toFixed(1)+'" fill="var(--heart)" stroke="var(--cal)" stroke-width="2"/>'
+    +'<text text-anchor="middle" y="5" font-size="'+(phone?12:15)+'">NVIDIA</text></g>';
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width",W);svg.setAttribute("height",H);
+  svg.innerHTML=links+twigs+core+nodes;
+}
+/* ---------- detail sheet ---------- */
+function drawDetail(){
+  var gs=groups(state.lens),box=$("detail"),h="";
+  var key='<ul class="key"><li><i class="sw f"></i>Funded</li><li><i class="sw c"></i>Committed</li><li><i class="sw k"></i>Contingent</li></ul>';
+  if(!state.sel){
+    var max=gross(gs[0])||1;
+    h='<div class="shead"><div><h2>Where the exposure sits</h2><p class="note">'+plural(D.totals.count,"relationship")+" in "+gs.length+" groups. "
+      +esc(gs[0].name)+" hold "+Math.round(gross(gs[0])/D.totals.gross*100)+"% of the total.</p></div></div><ul class=\"rows\">";
+    gs.forEach(function(g){
+      h+='<li><div class="who"><i class="dot" style="background:'+g.color+'"></i><div><button type="button" class="nm" data-k="'+g.key+'">'+esc(g.name)+'</button><span class="sb">'
+        +plural(g.n,"relationship")+", "+plural(g.items.length,"counterparty").replace("counterpartys","counterparties")+"</span></div></div>"+bar(g,max)
+        +'<div class="amt"><b'+(gross(g)?"":' class="mute"')+">"+amountText(g)+"</b></div></li>";
+    });
+    box.innerHTML=h+"</ul>"+key;return;
+  }
+  var g=gs.filter(function(x){return x.key===state.sel})[0];
+  var sized=g.items.filter(function(x){return gross(x)>0}),rest=g.items.filter(function(x){return !gross(x)}),imax=gross(sized[0]||g)||1;
+  h='<div class="shead"><div><h2>'+esc(g.name)+'</h2><p class="note">'+esc(g.note)+" <b>"+amountText(g)+"</b> across "+plural(g.n,"relationship")
+    +(gross(g)?" ("+esc(splitText(g))+")":"")+'.</p></div><button type="button" class="btn" id="back">Show all groups</button></div><ul class="rows">';
+  sized.forEach(function(it){
+    h+='<li><div class="who"><i class="dot" style="background:'+g.color+'"></i><div><span class="nm">'+esc(it.name)+'</span><span class="sb">'+esc(it.kinds.join(", "))+"</span></div></div>"
+      +bar(it,imax)+'<div class="amt"><b>'+amountText(it)+'</b></div><p class="ins">'+esc(it.top.insight)+"</p></li>";
+  });
+  h+="</ul>";
+  if(rest.length)h+='<p class="also"><b>'+(sized.length?"Also in this group, not sized":"None of these has a disclosed size")+" ("+rest.length+"):</b> "+rest.map(function(x){return esc(x.name)}).join(", ")+".</p>";
+  box.innerHTML=h+key;
+}
+/* ---------- latest first ---------- */
+function dealAmount(d){
+  var g=gross(d);
+  if(g){
+    var parts=[];if(d.f)parts.push("funded");if(d.c)parts.push("committed");if(d.k)parts.push(d.kOff===d.k?"contingent, not yet in force":"contingent");
+    var sub=parts.length>1?splitText(d):parts[0];
+    return '<b>'+(d.lb?"At least ":"")+money(g)+"</b><span>"+esc(sub)+"</span>";
+  }
+  return '<b class="mute">Not sized</b><span>'+(d.head?"Headline "+esc(d.head)+", not counted":"Amount not disclosed")+"</span>";
+}
+function drawLatest(){
+  var gs=groups(state.lens),chips='<button type="button" class="chip" data-k="" aria-pressed="'+(!state.sel)+'">All</button>';
+  gs.forEach(function(g){chips+='<button type="button" class="chip" data-k="'+g.key+'" aria-pressed="'+(state.sel===g.key)+'"><i class="dot" style="background:'+g.color+'"></i>'+esc(g.name)+"</button>"});
+  $("chips").innerHTML=chips;
+  var list=D.deals.filter(function(d){return !state.sel||d[state.lens]===state.sel})
+    .sort(function(a,b){return(b.date||"").localeCompare(a.date||"")});
+  var h="",yr=null;
+  list.slice(0,state.shown).forEach(function(d){
+    var y=d.date?d.date.slice(0,4):"Date not disclosed";
+    if(y!==yr){yr=y;h+='<li class="yr">'+y+"</li>"}
+    var st=/Letter|Terminated|Restructured/.test(d.status)?'<span class="tag st">'+esc(d.status)+"</span>":"";
+    h+='<li class="d"><div class="when"><b>'+esc(d.date?d.dateText:"Not dated")+"</b><span>"+esc(d.dateKind||"")+'</span></div><div><h3>'+esc(d.name)
+      +'<span class="tag">'+esc(d.kind)+"</span>"+st+"</h3><p>"+esc(d.insight)+"</p>"
+      +(d.src?'<a class="src" href="'+esc(d.src.u)+'" target="_blank" rel="noopener">Source: '+esc(d.src.l)+"</a>":"")
+      +'</div><div class="amt">'+dealAmount(d)+"</div></li>";
+  });
+  $("tl").innerHTML=h;
+  var left=list.length-Math.min(state.shown,list.length);
+  $("more").hidden=left<=0;$("more").textContent="Show "+Math.min(12,left)+" earlier ("+left+" left)";
+  var name=state.sel?gs.filter(function(g){return g.key===state.sel})[0].name:null;
+  $("tl-note").textContent=(name?plural(list.length,"deal")+" in "+name:"All "+plural(list.length,"deal"))+", newest first. The date is the announcement where there is one, otherwise signing or first filing.";
+}
+function drawFresh(){
+  var f=D.fresh;if(!f)return;$("fresh-box").hidden=false;
+  $("h-fresh").textContent="Checked against official releases to "+f.checked;$("fresh-note").textContent=f.summary;
+  $("fresh").innerHTML=(f.items||[]).map(function(i){return'<li><span class="dt">'+esc(i.date)+"</span><b>"+esc(i.name)+".</b> "+esc(i.text)+' <a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.label)+"</a></li>"}).join("");
+}
+function draw(){
+  drawMap();drawDetail();drawLatest();
+  $("lens-who").setAttribute("aria-pressed",state.lens==="who");$("lens-how").setAttribute("aria-pressed",state.lens==="how");
+  $("hint").textContent=state.sel?"Select the flower again to close it.":"Select a flower to open its group.";
+}
+function select(k,focusMap){
+  state.sel=state.sel===k?null:(k||null);state.shown=12;draw();
+  if(focusMap&&k){var n=$("map").querySelector('[data-k="'+k+'"]');if(n)n.focus()}
+}
+$("map").addEventListener("click",function(e){var g=e.target.closest(".grp");if(g)select(g.getAttribute("data-k"),true)});
+$("map").addEventListener("keydown",function(e){
+  var g=e.target.closest(".grp");if(!g)return;
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();select(g.getAttribute("data-k"),true)}
+  if(e.key==="Escape"&&state.sel){select(state.sel,true)}
+});
+$("detail").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.id==="back"){state.sel=null;state.shown=12;draw()}else if(b.hasAttribute("data-k")){state.sel=b.getAttribute("data-k");state.shown=12;draw()}
+});
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var k=b.getAttribute("data-k");
+  state.sel=k||null;state.shown=12;draw();
+  var again=$("chips").querySelector('[data-k="'+k+'"]');if(again)again.focus();
+});
+$("more").addEventListener("click",function(){state.shown+=12;drawLatest()});
+[$("lens-who"),$("lens-how")].forEach(function(b){b.addEventListener("click",function(){state.lens=b.getAttribute("data-lens");state.sel=null;state.shown=12;draw()})});
+var lastW=0;window.addEventListener("resize",function(){var w=$("mapbox").clientWidth;if(w!==lastW){lastW=w;drawMap()}});
+if(D.builtBy){$("builtby").innerHTML=D.builtByUrl?'<a href="'+esc(D.builtByUrl)+'" target="_blank" rel="noopener">'+esc(D.builtBy)+"</a>.":esc(D.builtBy)+"."}
+drawFresh();draw();
+})();
+</script>

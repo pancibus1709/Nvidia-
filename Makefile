@@ -1,4 +1,4 @@
-.PHONY: check test eligibility measure evidence all watch triage review apply publish site
+.PHONY: check test eligibility measure evidence all watch triage review apply publish site overview
 PY ?= python3
 
 check:            ## every automated check in spec/09 on the register and the published build
@@ -37,3 +37,6 @@ publish:          ## rebuild data/published from the register, run every check, 
 
 site:             ## write site/index.html from data/published
 	$(PY) -m pipeline.build_site
+
+overview:         ## write site/overview.html, the short version: six groups around Nvidia, deals newest first
+	$(PY) -m pipeline.build_overview
