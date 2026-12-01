@@ -19,24 +19,16 @@ PUBLISHED = ROOT / "data" / "published"
 TEMPLATE = Path(__file__).with_name("overview_template.html")
 FRESH = ROOT / "config" / "overview_fresh.json"
 
-# Who receives the support. Order here is only a tie-break; the page sorts by exposure.
+# Who receives the support. The keys are the register's clusters; the page sorts by exposure.
 WHO = {
-    "ai_lab": ("AI labs", "Model builders. The largest buyers of Nvidia systems."),
+    "ai_lab": ("AI labs", "Model builders whose compute runs on Nvidia systems."),
     "neocloud": ("Neoclouds", "GPU clouds that run on Nvidia chips. Nvidia owns stakes, rents capacity back and stands behind leases."),
-    "semis_supply": ("Chip supply chain", "Optics, packaging, test and design suppliers. Nvidia buys stakes and prepays for capacity."),
-    "vehicle": ("Infrastructure vehicles", "Developers and funds that build data centers and power."),
+    "semis_supply": ("Semis and suppliers", "Chip, optics and network companies plus packaging, test and substrate suppliers. Stakes and capacity prepayments."),
+    "vehicle": ("Developers and funds", "Developers and funds that build data centers and power."),
     "hyperscaler": ("Hyperscalers", "Large platform companies that are also Nvidia customers."),
-    "portfolio": ("Venture portfolio", "Smaller stakes in robotics, quantum, energy and biotech. Few have a disclosed size."),
+    "portfolio": ("Venture portfolio", "Venture stakes in robotics, quantum, energy, biotech and software. Almost none has a disclosed size."),
 }
-# What kind of support it is. Each register type code maps to one kind.
-HOW = {
-    "own": ("Equity stakes", "Shares, warrants, conditional equity and fund interests.", ("EQ", "EQ-C", "EQ-SPV", "LP")),
-    "credit": ("Guarantees and backstops", "Nvidia pays if a partner cannot: lease guarantees, capacity backstops, residual value support.", ("GU", "BK", "RV")),
-    "rent": ("Capacity rental", "Nvidia rents GPU capacity from clouds that bought its chips.", ("LB",)),
-    "lend": ("Lending", "Notes and loans to partners.", ("FC",)),
-    "prepay": ("Supplier prepayments", "Advances that pay for supplier capacity before it is built.", ("PP",)),
-}
-HOW_OF = {code: key for key, (_, _, codes) in HOW.items() for code in codes}
+CONTRACT_TYPES = ("BK", "LB", "GU")  # a headline on these is a contract value, not an announcement
 DATE_KINDS = (("announced", "Announced"), ("signed", "Signed"), ("effective", "Effective"), ("filed", "First reported"))
 
 
@@ -45,27 +37,32 @@ def _load(name):
 
 
 def _source(rel, evidence):
-    """The most official source for a deal: an Nvidia release, then the partner's, then a filing."""
-    ids = list((rel["amounts"].get("headline") or {}).get("evidence") or []) + list(rel.get("evidence") or [])
+    """The official source that states the amount shown; the deal's other sources only as a fallback.
+
+    Among sources cited on the amount: an Nvidia release, an Nvidia filing, the partner's release, the partner's filing.
+    """
+    am = rel["amounts"]
+    shown = [k for k in ("contingent_max", "committed_total", "funded") if (am.get(k) or {}).get("display_eligible") and (am.get(k) or {}).get("value")]
+    on_amount = [i for k in shown + ["headline"] for i in ((am.get(k) or {}).get("evidence") or [])]
     best, best_rank = None, 99
-    for i in ids:
-        e = evidence.get(i)
-        if not e or not e.get("url"):
-            continue
-        nvidia = e["publisher"].startswith("NVIDIA")
-        if e["kind"] == "company_release":
-            rank = 0 if nvidia else 1
-        elif e["kind"] == "sec_filing":
-            rank = 2 if nvidia else 3
-        else:
-            rank = 4
-        if rank < best_rank:
-            best, best_rank = e, rank
+    for tier, ids in enumerate((on_amount, rel.get("evidence") or [])):
+        for i in ids:
+            e = evidence.get(i)
+            if not e or not e.get("url") or e["kind"] not in ("company_release", "sec_filing"):
+                continue
+            nvidia = e["publisher"].startswith("NVIDIA")
+            rank = tier * 10 + {(True, "company_release"): 0, (True, "sec_filing"): 1, (False, "company_release"): 2, (False, "sec_filing"): 3}[(nvidia, e["kind"])]
+            if rank < best_rank:
+                best, best_rank = e, rank
+        if best:
+            break
     if not best:
         return None
-    pub = best["publisher"].replace(" Corporation", "").replace(", Inc.", "").replace(" Inc.", "")
+    pub = best["publisher"]
+    for cut in (" Corporation", ", Inc.", " Inc.", ", PBC", " plc", " Limited", " Corp."):
+        pub = pub.replace(cut, "")
     pub = "Nvidia" if pub.upper() == "NVIDIA" else pub
-    label = {"company_release": f"{pub} release", "sec_filing": f"{pub} SEC filing"}.get(best["kind"], pub)
+    label = f"{pub} release" if best["kind"] == "company_release" else f"{pub} SEC filing"
     return {"u": best.get("source_link") or best["url"], "l": label}
 
 
@@ -77,7 +74,9 @@ def build_data():
     totals = summary["totals"]
 
     deals = []
-    for rel in _load("relationships.json"):
+    rels = _load("relationships.json")
+    type_label = {r["type_primary"]: r["labels"]["type"] for r in rels}
+    for rel in rels:
         if rel["id"] not in included:
             continue
         ent = entities[rel["to"]]
@@ -94,8 +93,11 @@ def build_data():
         contingent = ex.get("contingent_max") or 0.0
         deals.append({
             "id": rel["id"], "ent": ent["id"], "name": ent["short_name"],
-            "who": ent["cluster"], "how": HOW_OF[rel["type_primary"]],
-            "kind": rel["labels"]["type"], "status": rel["labels"]["status"],
+            "who": ent["cluster"],
+            "kind": rel["labels"]["type"], "also": [type_label.get(t, t) for t in rel.get("types_secondary") or []],
+            "nonBinding": rel["status"] == "loi_or_framework", "ended": rel["status"] == "terminated",
+            "restructured": rel["status"] == "restructured",
+            "contract": rel["status"] == "definitive" and rel["type_primary"] in CONTRACT_TYPES,
             "date": date, "dateText": date_long(date) if date else "Date not disclosed", "dateKind": date_kind,
             "f": funded, "c": committed, "k": contingent,
             "kOff": ex.get("contingent_not_in_force") or 0.0,
@@ -116,16 +118,22 @@ def build_data():
         got = sum(d["f"] + d["c"] + d["k"] for d in deals if d["who"] == key)
         assert key in WHO and near(got, row["gross"]), (key, got, row["gross"])
         assert sum(1 for d in deals if d["who"] == key) == row["count"], key
-    assert {d["who"] for d in deals} <= set(WHO) and {d["how"] for d in deals} <= set(HOW)
+    assert {d["who"] for d in deals} <= set(WHO)
+    openai = next(c for c in summary["top_concentrations"] if c["name"] == "OpenAI")
+    assert near(openai["gross"], sum(d["f"] + d["c"] + d["k"] for d in deals if d["name"] == "OpenAI"))
+    in_force = totals["gross"] - totals["contingent_not_in_force"]
+    equity = summary["financials"]["shareholders_equity"]
 
     fresh = json.loads(FRESH.read_text(encoding="utf-8")) if FRESH.exists() else None
     return {
         "asOf": date_long(summary["data_as_of"]),
         "totals": {"f": totals["funded"], "c": committed_total, "k": totals["contingent_max"],
                    "kOff": totals["contingent_not_in_force"], "gross": totals["gross"],
-                   "headline": totals["headline"], "count": totals["count"], "lowerBound": totals["lower_bound_count"]},
+                   "headline": totals["headline"], "count": totals["count"], "lowerBound": totals["lower_bound_count"],
+                   "ended": sum(1 for d in deals if d["ended"]), "openaiShare": openai["gross"] / totals["gross"],
+                   "inForce": in_force, "equityShare": in_force / equity["value"], "equityAsOf": date_long(equity["as_of"]),
+                   "headlineGbp": [h for h in totals.get("headline_not_converted", []) if h["currency"] == "GBP"]},
         "who": {k: {"name": v[0], "note": v[1]} for k, v in WHO.items()},
-        "how": {k: {"name": v[0], "note": v[1]} for k, v in HOW.items()},
         "deals": deals,
         "fresh": fresh,
         "builtBy": summary["display"].get("built_by"), "builtByUrl": summary["display"].get("built_by_url"),
@@ -140,6 +148,9 @@ def render(data, register_href="index.html"):
         "{{FUNDED}}": money_short(t["f"]), "{{COMMITTED}}": money_short(t["c"]), "{{CONTINGENT}}": money_short(t["k"]),
         "{{GROSS}}": money(t["gross"]), "{{HEADLINE}}": money(t["headline"]), "{{COUNT}}": str(t["count"]),
         "{{LOWER}}": str(t["lowerBound"]), "{{K_OFF}}": money(t["kOff"]), "{{REGISTER}}": register_href,
+        "{{ENDED}}": str(t["ended"]), "{{OPENAI_PCT}}": f"{t['openaiShare'] * 100:.0f}%", "{{IN_FORCE}}": money(t["inForce"]),
+        "{{EQUITY_PCT}}": f"{t['equityShare'] * 100:.0f}%", "{{EQUITY_AS_OF}}": t["equityAsOf"],
+        "{{GBP_NOTE}}": "".join(f", plus \u00a3{h['value'] / 1e9:g} billion not converted" for h in t["headlineGbp"]),
         "{{DATA}}": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     }
     for key, value in fills.items():
@@ -151,6 +162,7 @@ def render(data, register_href="index.html"):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=str(ROOT / "site" / "overview.html"))
+    ap.add_argument("--register-url", default="index.html", help="where the fragment links for the full register")
     ap.add_argument("--fragment", help="also write the page without doctype, html, head or body tags")
     args = ap.parse_args()
     data = build_data()
@@ -162,7 +174,7 @@ def main():
     Path(args.out).write_text(full, encoding="utf-8")
     print(f"wrote {args.out} ({len(full):,} bytes)")
     if args.fragment:
-        Path(args.fragment).write_text(render(data, "register.html"), encoding="utf-8")
+        Path(args.fragment).write_text(render(data, args.register_url), encoding="utf-8")
         print(f"wrote {args.fragment}")
 
 
